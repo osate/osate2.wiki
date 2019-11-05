@@ -60,11 +60,11 @@ git commit -m"Set update site to new version"
 # build for all platforms
 # note: passwords are encrypted here
 cd $GIT_ROOT/osate2
-mvn clean verify -Pfull -U -Dtycho.localArtifacts=ignore -Djgit.dirtyWorkingTree=error
 mvn clean verify -Pfull -U -Dtycho.localArtifacts=ignore -Djgit.dirtyWorkingTree=error \
--Dsign=true -Djarsigner.keystore=file:///home/lw/.pki/codesign.pkcs12 \
--Djarsigner.storepass=wis18{n824hiOUTfUHUZUWe0HAyDPG3P6ZoL4/FqdUvgnk+j8=} \
--Djarsigner.keypass=sus{lZIkq0wYx48HZrHdsUI4mc7z9RB9NdoafG8UgdFAgU8=}
+    -Dsign=true -Djarsigner.keystore=file:///home/lw/.pki/codesign.pkcs12 \
+    -Djarsigner.storepass=wis18{n824hiOUTfUHUZUWe0HAyDPG3P6ZoL4/FqdUvgnk+j8=} \
+    -Djarsigner.keypass=sus{lZIkq0wYx48HZrHdsUI4mc7z9RB9NdoafG8UgdFAgU8=} \
+    -Djarsigner.tsa=http://sha256timestamp.ws.symantec.com/sha256/timestamp
 
 ========== BUILD DONE ===
 

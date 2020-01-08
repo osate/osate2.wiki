@@ -1,10 +1,10 @@
-You must initialized the AADL meta model:
+You must initialize the AADL meta model:
 
 <pre>
 final Injector injector = new Aadl2StandaloneSetup().createInjectorAndDoEMFRegistration();
 </pre>
 
-If you want to use instance models then you must initialized the meta model for that too:
+If you want to use instance models then you must initialize the meta model for that too:
 
 <pre>
 Resource.Factory.Registry.INSTANCE.getExtensionToFactoryMap().put("aaxl2", new Aadl2ResourceFactoryImpl());
@@ -30,7 +30,7 @@ for (Issue issue : issues) {
 }
 </pre>
 
-To actually get have the Annex extension information registered so that they can be parsed/bound/unparsed, etc., there are two options. The information can be read from `plugin.xml` files in the plug-ins, or the annex can be explicitly registered using an API.
+To actually get the Annex extension information registered so that they can be parsed/bound/unparsed, etc., there are two options. The information can be read from `plugin.xml` files in the plug-ins, or the annex can be explicitly registered using an API.
 
 To read the information directly from the plug-ins, you need to call
 

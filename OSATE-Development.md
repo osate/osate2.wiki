@@ -16,3 +16,5 @@ If you have write access to the OSATE repository create the branch there and not
 6. If you know who should review your PR, request a review in the UI. Github then sends a notification to the reviewer.
 
 If an issue requires another issue to be fixed first use a zenhub dependency to indicate this. Similarly, if your PR requires another PR to be merged add a dependency to your PR.
+
+after merging a PR, delete the PR branch. This can be done via github's UI.

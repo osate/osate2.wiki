@@ -247,6 +247,13 @@ Maven can redirect repository locations by adding mirror elements to the local `
             <layout>p2</layout>
             <mirrorOfLayouts>p2</mirrorOfLayouts>
         </mirror>
+        <mirror>
+            <id>yakindu-mirror</id>
+            <mirrorOf>http://updates.yakindu.com/statecharts/releases</mirrorOf>
+            <url>file:/home/lw/tmp/mirrortest/p2mirror/yakindu</url>
+            <layout>p2</layout>
+            <mirrorOfLayouts>p2</mirrorOfLayouts>
+        </mirror>
     </mirrors>
 </settings>
 ```

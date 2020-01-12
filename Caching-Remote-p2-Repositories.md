@@ -1,3 +1,5 @@
+## Introduction
+
 Eclipse provides a mechanism to create a local copy of a (parts of) a remote p2 repository. This is called _mirroring_. The mirror can be created via an ant task that is executed with the eclipse `org.eclipse.ant.core.antRunner` application.
 
 Using mirrored repositories has the advantage that the build works even when a p2 repository is not reachable because of server or networking issues. In particular, it works behind a restrictive Internet proxy. In addition, the dependency resolution phase at the beginning of a maven build should be faster, e.g., on one laptop a local build takes 33% less time when using mirrors.
@@ -145,8 +147,106 @@ This is the build script used to mirror all content from p2 repositories require
 </project>
 ```
 
-## References
+## Running the ant script
 
-1. Eclipse help
-2. Eclipse wiki
-3. Blog posts by Lorenzo Bettini
+The ant script requires an eclipse installation to be executed. To run a script `mirror.xml` execute a command similar to the following with appropriate path names inserted.
+
+```
+<path to eclipse>/eclipse \
+    -application org.eclipse.ant.core.antRunner \
+    -buildfile mirror.xml \
+    -Dtarget.dir=<path to target directory>/p2mirror
+```
+
+The result is a number of local p2 repositories. Note that this takes a while. 
+
+An archive of the p2mirror directory for building OSATE is available in a [google drive folder](https://drive.google.com/drive/folders/1ZrVBhErIWvdByqv67GD5rihoNMBdPXZ0?usp=sharing).
+
+If you want to use the mirrored repositories on a build server, create a mirrors on your desktop or laptop and copy the mirrors to the server. 
+
+## Using the mirrored repositories
+
+Maven can redirect repository locations by adding mirror elements to the local `settings.xml` file. On Linux this file is by default in `$HOME/.m2`. For example:
+
+```
+<?xml version="1.0" encoding="UTF-8"?>
+<settings xmlns="http://maven.apache.org/SETTINGS/1.0.0"
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:schemaLocation="http://maven.apache.org/SETTINGS/1.0.0 http://maven.apache.org/xsd/settings-1.0.0.xsd">
+    <profiles>
+        <profile>
+            <id>allow-snapshots</id>
+            <activation>
+                <activeByDefault>true</activeByDefault>
+            </activation>
+            <repositories>
+                <repository>
+                    <id>snapshots-repo</id>
+                    <url>https://oss.sonatype.org/content/repositories/snapshots</url>
+                    <releases>
+                        <enabled>false</enabled>
+                    </releases>
+                    <snapshots>
+                        <enabled>true</enabled>
+                    </snapshots>
+                </repository>
+            </repositories>
+            <pluginRepositories>
+                <pluginRepository>
+                    <id>plugin-snapshots-repo</id>
+                    <url>https://oss.sonatype.org/content/repositories/snapshots</url>
+                    <releases>
+                        <enabled>false</enabled>
+                    </releases>
+                    <snapshots>
+                        <enabled>true</enabled>
+                    </snapshots>
+                </pluginRepository>
+            </pluginRepositories>
+        </profile>
+    </profiles>
+
+    <mirrors>
+        <mirror>
+            <id>eclipse-mirror</id>
+            <mirrorOf>http://download.eclipse.org</mirrorOf>
+            <url>file:/home/lw/tmp/mirrortest/p2mirror</url>
+            <layout>p2</layout>
+            <mirrorOfLayouts>p2</mirrorOfLayouts>
+        </mirror>
+        <mirror>
+            <id>py4j-mirror</id>
+            <mirrorOf>http://eclipse.py4j.org</mirrorOf>
+            <url>file:/home/lw/tmp/mirrortest/p2mirror/py4j</url>
+            <layout>p2</layout>
+            <mirrorOfLayouts>p2</mirrorOfLayouts>
+        </mirror>
+        <mirror>
+            <id>itemis-mirror</id>
+            <mirrorOf>https://dl.bintray.com/itemis</mirrorOf>
+            <url>file:/home/lw/tmp/mirrortest/p2mirror/itemis</url>
+            <layout>p2</layout>
+            <mirrorOfLayouts>p2</mirrorOfLayouts>
+        </mirror>
+        <mirror>
+            <id>ocarina-mirror</id>
+            <mirrorOf>http://osate-build.sei.cmu.edu/p2/ocarina</mirrorOf>
+            <url>file:/home/lw/tmp/mirrortest/p2mirror/ocarina</url>
+            <layout>p2</layout>
+            <mirrorOfLayouts>p2</mirrorOfLayouts>
+        </mirror>
+        <mirror>
+            <id>resolute-mirror</id>
+            <mirrorOf>http://osate-build.sei.cmu.edu/download/osate/stable/2.3.7/updates</mirrorOf>
+            <url>file:/home/lw/tmp/mirrortest/p2mirror/resolute</url>
+            <layout>p2</layout>
+            <mirrorOfLayouts>p2</mirrorOfLayouts>
+        </mirror>
+    </mirrors>
+</settings>
+```
+
+## References
+1. [Eclipse Help](https://help.eclipse.org/2019-12/index.jsp?topic=%2Forg.eclipse.platform.doc.isv%2Fguide%2Fp2_mirror.html)
+2. [Eclipse wiki](https://wiki.eclipse.org/Equinox/p2/Ant_Tasks#Mirror_Task)
+3. [Blog posts by Lorenzo Bettini](http://www.lorenzobettini.it/2012/11/mirror-eclipse-repositories-with-p2-mirror-ant-task/)

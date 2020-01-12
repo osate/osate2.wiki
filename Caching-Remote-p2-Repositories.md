@@ -142,6 +142,11 @@ This is the build script used to mirror all content from p2 repositories require
       <iu id="com.rockwellcollins.atc.resolute.feature.feature.group"/>
     </p2.mirror>
 
+    <p2.mirror source="http://updates.yakindu.com/statecharts/releases/3.5.9">
+      <destination location="${target.dir}/yakindu"/>
+      <iu id="org.yakindu.base.xtext.utils.jface"/>
+    </p2.mirror>
+
   </target>
 
 </project>

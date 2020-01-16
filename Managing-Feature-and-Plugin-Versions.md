@@ -33,4 +33,4 @@ what's to be done after an osate release to prepare for the next release
 # References
 
 1. [Eclipse Version Numbering](https://wiki.eclipse.org/Version_Numbering)
-1. Discussion in [Oomph Forum](https://www.eclipse.org/forums/index.php?t=msg&th=1100576&goto=1814790&#msg_1814790)
+1. [Oomph Forum Thread](https://www.eclipse.org/forums/index.php?t=msg&th=1100576&goto=1814790&#msg_1814790)

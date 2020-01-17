@@ -1,6 +1,6 @@
 ## Managing issues
 
-We use [Zenhub](http://zenhub.io) to manage our issues. Use is free for open source projects. Among other things, Zenhub provides a Kanban board that we use as follows:
+We use [ZenHub](http://zenhub.io) to manage our issues. Use is free for open source projects. Among other things, Zenhub provides a Kanban board that we use as follows:
 
 Newly created issues start as a card in _New Issues_. The card remains there until it is classified as a bug or enhancement. Then it can be moved to _Backlog_. To be able to track progress using the burndown card issues must have an estimate assigned. So far we use 1 as the estimate for all issues, i.e., we just count them.
 
@@ -44,7 +44,7 @@ Better: Fault tree analysis adds modeling nature to AADL project
 
 Development of a bug fix of a new feature should _always_ start from an issue, either a bug report or an enhancement request. Each issue should be addressed individually.
 
-We use [zenhub](http://zenhub.io) to track progress, so you should install the Zenhub plugin for your browser.
+We use [ZenHub](http://zenhub.io) to track progress, so you should install the [ZenHub extension](https://www.zenhub.com/extension) for your browser.
 
 To address an issue follow these steps:
 

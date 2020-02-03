@@ -18,21 +18,10 @@ git clone git@github.com:osate/osate2
 
 # create release branch
 cd $GIT_ROOT/osate2
-git branch $NEW_VERSION_NO
-
-# update product version
-cd $GIT_ROOT/osate2
-mvn org.eclipse.tycho:tycho-versions-plugin:set-version -Dartifacts=osate2 -Dtycho.mode=maven -DnewVersion=$NEXT_VERSION
-
-
-
-
-# continue on release branch
-cd $GIT_ROOT/osate2
-git checkout $NEW_VERSION_NO
+git checkout -b $NEW_VERSION_NO
 
 # update OSATE version
-mvn org.eclipse.tycho:tycho-versions-plugin:set-version -Dartifacts=osate2 -Dtycho.mode=maven -DnewVersion=$NEW_VERSION
+mvn org.eclipse.tycho:tycho-versions-plugin:set-version -Dtycho.mode=maven -DnewVersion=$NEW_VERSION
 
 # set osate version maven property
 # for some reason ${project.version} doesn't work
@@ -40,8 +29,9 @@ cd $GIT_ROOT/osate2/core/org.osate.build.main
 sed -i "s/<osate.version>[^<]*<\/osate.version>/<osate.version>$NEW_VERSION<\/osate.version>/" pom.xml
 
 # commit new version
+cd $GIT_ROOT/osate2
 git add .
-git commit -m"Set OSATE version to $NEW_VERSION")
+git commit -m"Set OSATE version to $NEW_VERSION"
 
 # new stable update site URL
 cd $GIT_ROOT/osate2/core/org.osate.build.product
@@ -83,22 +73,29 @@ for repo in $ALL_REPOS; do echo $repo; (cd $repo && git tag $TAG); done
 cd $GIT_ROOT
 for repo in $ALL_REPOS; do echo $repo; (cd $repo && git push --set-upstream origin $NEW_VERSION_NO && git push --tags); done
 
-# switch to master branch
-cd $GIT_ROOT
-for repo in $ALL_REPOS; do echo $repo; (cd $repo && git checkout master && git pull); done
+#################################
+# PREPARE MASTER FOR NEXT VERSION
+#################################
 
-*******************************************************************************************************
+# switch to master branch
+cd $GIT_ROOT/osate2
+git checkout master && git pull
+
+# update product version
+# in parent poms and product files
+cd $GIT_ROOT/osate2
+mvn org.eclipse.tycho:tycho-versions-plugin:set-version -Dartifacts=osate2 -Dtycho.mode=maven -DnewVersion=$NEXT_VERSION
+
+# CAUTION: Make sure that this didn't unintentionally increase a plugin or feature version. 
 
 # set new snapshot version
 cd $GIT_ROOT/osate2/core/org.osate.build.main
 sed -i "s/<osate.version>[^<]*<\/osate.version>/<osate.version>$NEXT_VERSION<\/osate.version>/" pom.xml
 
 # commit new version
-cd $GIT_ROOT
-for repo in $ALL_REPOS; do 
-	echo $repo
-	(cd $repo && git add . && git commit -m"Set OSATE version to $NEXT_VERSION")
-done
+cd $GIT_ROOT/osate2
+git add .
+git commit -m"Set OSATE version to $NEXT_VERSION"
 
 # new update site URL
 cd $GIT_ROOT/osate2/core/org.osate.build.product
@@ -109,6 +106,6 @@ git add osate.product
 git commit -m"Set update site to testing version"
 
 # push
-cd $GIT_ROOT
-for repo in $ALL_REPOS; do echo $repo; (cd $repo && git push --follow-tags); done
+cd $GIT_ROOT/osate2
+git push --follow-tags
 ```

@@ -53,25 +53,17 @@ mvn clean verify -Pfull -U -Dtycho.localArtifacts=ignore -Djgit.dirtyWorkingTree
 ========== BUILD DONE ===
 
 # copy build result to osate-build.sei.cmu.edu
-TARGET_DIR=/var/www/html/download/osate/staging
-ssh lwrage_mgr@jericho.sei.cmu.edu "mkdir -p $TARGET_DIR/products; mkdir -p $TARGET_DIR/updates"
-
-cd $GIT_ROOT/osate2/core/org.osate.build.product/target/products
-scp osate2-$NEW_VERSION_NO-vfinal-* lwrage_mgr@jericho.sei.cmu.edu:$TARGET_DIR/products/
-
-cd $GIT_ROOT/osate2/core/org.osate.build.product/target/repository
-scp -r * lwrage_mgr@jericho.sei.cmu.edu:$TARGET_DIR/updates
 
 ========== TEST ==========
 
 # add git tag
-cd $GIT_ROOT
-TAG=$NEW_VERSION_NO-RELEASE
-for repo in $ALL_REPOS; do echo $repo; (cd $repo && git tag $TAG); done
+cd $GIT_ROOT/osate2
+git tag $NEW_VERSION_NO-RELEASE
 
 # push
-cd $GIT_ROOT
-for repo in $ALL_REPOS; do echo $repo; (cd $repo && git push --set-upstream origin $NEW_VERSION_NO && git push --tags); done
+cd $GIT_ROOT/osate2
+git push --set-upstream origin $NEW_VERSION_NO
+git push --tags
 
 #################################
 # PREPARE MASTER FOR NEXT VERSION
@@ -84,28 +76,22 @@ git checkout master && git pull
 # update product version
 # in parent poms and product files
 cd $GIT_ROOT/osate2
-mvn org.eclipse.tycho:tycho-versions-plugin:set-version -Dartifacts=osate2 -Dtycho.mode=maven -DnewVersion=$NEXT_VERSION
+mvn org.eclipse.tycho:tycho-versions-plugin:set-version -Dartifacts=osate2.main-pom -Dtycho.mode=maven -DnewVersion=$NEXT_VERSION -Dproperties=osate.version
 
 # CAUTION: Make sure that this didn't unintentionally increase a plugin or feature version. 
-
-# set new snapshot version
-cd $GIT_ROOT/osate2/core/org.osate.build.main
-sed -i "s/<osate.version>[^<]*<\/osate.version>/<osate.version>$NEXT_VERSION<\/osate.version>/" pom.xml
 
 # commit new version
 cd $GIT_ROOT/osate2
 git add .
 git commit -m"Set OSATE version to $NEXT_VERSION"
 
-# new update site URL
-cd $GIT_ROOT/osate2/core/org.osate.build.product
-sed -i "s/\(osate\/\)stable\/$NEW_VERSION_NO/\1testing/" osate.product
-
-# and commit the change
-git add osate.product
-git commit -m"Set update site to testing version"
-
 # push
 cd $GIT_ROOT/osate2
 git push --follow-tags
 ```
+
+# Then
+ 1. update API version
+ 1. edit core/org.osate.build.target/api.target
+ 1. create new release for oomph version management
+   - delete releng/version-management/ release.digest and release.xml

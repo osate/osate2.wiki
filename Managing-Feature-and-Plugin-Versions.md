@@ -28,11 +28,24 @@ see recent new and noteworthy for how to do this
 
 # Oomph Version Management
 
+Oomph also has a version management tool that provides additional functionality. In particular, we use it to make sure that the micro version must be incremented if the content of a plugin changes. It enforces that the lower bound of a dependency in a manifest matches the latest plugin version. It also checks version consistency between the manifest and pom files.
+
 ## Installation
 
-not yet part of setup file
+Oomph version management is part of the setup file, so it will be installed when running the setup tasks.
 
 ## Setup
+
+This tool does not work with an API baseline but creates its own release management files. For OSATE these are in `releng/version-management`. The `releng` project must be imported into the workspace for this to work.
+
+Version management must be set up for each new project: right click on the project in the project explorer or package explorer. In the context menu select `Configure` -> `Add Version Management...`. Use the following settings:
+ - Path to release specification file: `/releng/version-management/release.xml`
+ - Select the following five options
+   - Ignore schema builder
+   - Ignore feature content redundancy
+   - Check feature closure completeness
+   - Check feature closure content
+   - Check Maven POM 
 
 # Releases
 

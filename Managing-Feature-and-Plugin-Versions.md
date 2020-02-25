@@ -1,6 +1,19 @@
+# Contents
+
+1. [Introduction](https://github.com/osate/osate2/wiki/Managing-Feature-and-Plugin-Versions#introduction)
+2. [API Tools](https://github.com/osate/osate2/wiki/Managing-Feature-and-Plugin-Versions#api-tools)
+3. [Oomph Version Management](https://github.com/osate/osate2/wiki/Managing-Feature-and-Plugin-Versions#oomph-version-management)
+4. [Releases](https://github.com/osate/osate2/wiki/Managing-Feature-and-Plugin-Versions#releases)
+5. [Troubleshooting](https://github.com/osate/osate2/wiki/Managing-Feature-and-Plugin-Versions#troubleshooting)
+   - [Errors in Java code generated from Xtend after a clean build](https://github.com/osate/osate2/wiki/Managing-Feature-and-Plugin-Versions#errors-in-java-code-generated-from-xtend-after-a-clean-build)
+   - [Building org.osate.build.coverage.report fails with tycho/maven](https://github.com/osate/osate2/wiki/Managing-Feature-and-Plugin-Versions#building-orgosatebuildcoveragereport-fails-with-tychomaven)
+6. [References](https://github.com/osate/osate2/wiki/Managing-Feature-and-Plugin-Versions#references)
+
+***
+
 # Introduction
 
-For OSATE plupins use semantic versioning following mostly the [versioning scheme used in eclipse](https://wiki.eclipse.org/Version_Numbering). This is necessary to manage version compatibility between additional features developed at the SEI and elsewhere and specific OSATE versions. Also, when installing an additional feature p2 can pick compatible versions of additional plugins from an update site.
+For OSATE plugins use semantic versioning following mostly the [versioning scheme used in eclipse](https://wiki.eclipse.org/Version_Numbering). This is necessary to manage version compatibility between additional features developed at the SEI and elsewhere and specific OSATE versions. Also, when installing an additional feature p2 can pick compatible versions of additional plugins from an update site.
 
 The are two tools that support API versioning: Eclipse PDE API Tools and Oomph Version Management.
 
@@ -51,7 +64,23 @@ Version management must be set up for each new project: right click on the proje
 
 what's to be done after an osate release to prepare for the next release
 
-# Miscellaneous
+# Troubleshooting
+
+## Errors in Java code generated from Xtend after a clean build
+
+A clean build deletes all code generated from Xtend. After that the Xtend Builder generates Java code and the API Analysis Builder analyzes the API. For some reason the generated Java code confuses the API builder, it looks like it is running before the Java code is generated, and there seems to be no easy way to fix this.
+
+There is a workaround:
+
+1. Open `Preferences` -> `Plug-in Development`
+2. Check `Disable API analysis builder`
+3. Click `Apply` and click `Not now` in the following dialog
+4. Uncheck `Disable API analysis builder`
+5. Click `Apply` and click `Build` in the following dialog
+
+This should get rid of the bogus errors. In general we recommend to avoid clean builds.
+
+## Building org.osate.build.coverage.report fails with tycho/maven
 
 Maven dependencies in `org.osate.build.coverage.report` must be updated when the version of a plugin project changes.
 

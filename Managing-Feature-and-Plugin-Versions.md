@@ -90,6 +90,8 @@ Versions for this plugin are managed using maven dependencies in the project's p
 mvn org.codehaus.mojo:versions-maven-plugin:use-reactor -DgenerateBackupPoms=false -Dtycho.mode=maven
 ```
 
+There is also a launch configuration _Update coverage report dependencies_ that runs this maven command in Eclipse.
+
 See [Use Reactor Mojo](https://www.mojohaus.org/versions-maven-plugin/use-reactor-mojo.html) for details.
 
 # References

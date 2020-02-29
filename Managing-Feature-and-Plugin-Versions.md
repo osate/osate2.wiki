@@ -82,23 +82,19 @@ This should get rid of the bogus errors. In general we recommend to avoid clean 
 
 ## Building org.osate.build.coverage.report fails with tycho/maven
 
-Maven dependencies in `org.osate.build.coverage.report` must be updated when the version of a plugin project changes.
+Dependencies in `org.osate.build.coverage.report` must be updated when the version of a plugin project changes. New projects must be added as dependencies in the pom file to include them in the coverage report.
 
-1. List necessary updates
-   ```
-   mvn versions:display-dependency-updates -pl :org.osate.build.coverage.report -DallowSnapshots=true
-   ```
-1. Perform updates (creates a backup file `pom.xml.versionsBackup`)
-   ```
-   mvn versions:use-latest-versions -pl :org.osate.build.coverage.report -DallowSnapshots=true
-   ```
-1. Commit change (deletes backup file)
-   ```
-   mvn versions:commit -pl :org.osate.build.coverage.report 
-   ```
+Versions for this plugin are managed using maven dependencies in the project's pom file. Updates can be done manually or with the following maven command which should be run in directory `<GIT_ROOT>/osate2`.
+
+```
+mvn org.codehaus.mojo:versions-maven-plugin:use-reactor -DgenerateBackupPoms=false -Dtycho.mode=maven
+```
+
+See [Use Reactor Mojo](https://www.mojohaus.org/versions-maven-plugin/use-reactor-mojo.html) for details.
 
 # References
 
 1. [Eclipse Version Numbering](https://wiki.eclipse.org/Version_Numbering)
 1. [Oomph Forum Thread](https://www.eclipse.org/forums/index.php?t=msg&th=1100576&goto=1814790&#msg_1814790)
 1. [Talk: Evolve Java APIs and keep them compatible using API Tools](https://youtu.be/MnJHETbPdoA)
+1. [Version Maven Plugin](https://www.mojohaus.org/versions-maven-plugin/use-reactor-mojo.html)

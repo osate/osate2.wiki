@@ -21,12 +21,7 @@ cd $GIT_ROOT/osate2
 git checkout -b $NEW_VERSION_NO
 
 # update OSATE version
-mvn org.eclipse.tycho:tycho-versions-plugin:set-version -Dtycho.mode=maven -DnewVersion=$NEW_VERSION
-
-# set osate version maven property
-# for some reason ${project.version} doesn't work
-cd $GIT_ROOT/osate2/core/org.osate.build.main
-sed -i "s/<osate.version>[^<]*<\/osate.version>/<osate.version>$NEW_VERSION<\/osate.version>/" pom.xml
+mvn org.eclipse.tycho:tycho-versions-plugin:set-version -Dtycho.mode=maven -DnewVersion=$NEW_VERSION -Dproperties=osate.version
 
 # commit new version
 cd $GIT_ROOT/osate2

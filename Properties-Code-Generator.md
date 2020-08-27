@@ -20,3 +20,5 @@ end Communication_Properties;
 ## What is generated
 
 The generator will create a Java file for each enumeration type, units type, and record type. It will also create a Java class with the same name as the property set. This class contains static methods corresponding to the individual properties of the property set which perform property lookup on a specified `NamedElement`. For each property, there is a method generated which performs non-modal lookup and another method which will lookup the property for a specified `Mode`. Each lookup method returns an `Optional` which indicates if the property has been defined or remains undefined.
+
+The generator was used to generate Java classes for the predeclared property sets. These classes are in plugin `org.osate.aadl2.contrib`.

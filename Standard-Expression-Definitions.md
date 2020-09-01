@@ -13,7 +13,7 @@ working set, AADL Project, folder in an AADL Project, an AAXL file, or an instan
 * **`org.osate.ui.definition.public.inAadlPerspective`** — `true` when the AADL perspective is the active perspective.  For `enabledWhen` on
 commands in the toolbar.
 
-== Private
+## Private
 
 * **`org.osate.ui.definition.private.isAADLProject`** — `true` if the currently selected item is a project and the
 project is either closed or an AADL project.

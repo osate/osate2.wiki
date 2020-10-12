@@ -39,7 +39,9 @@ menu to allow you to easily find and run the plug-in. The handler extension
 points to the class that controls the plug-in (this is the handler class, which
 is covered in the next section). It also allows you to specify when the plug-in
 is enabled. The menu extension allows you to specify where the button is to be
-placed in OSATE.
+placed in OSATE. Lastly, add your plug-in as a **module** in the **"pom.xml"**
+file of the working set's **releng** project (i.e. `osate2-core.releng`).This
+adds the plug-in to the maven build.
 
 ## Section 3: Create Handler Class
 
@@ -97,6 +99,25 @@ the handler class takes. The logic of the plug-in can now be tested using the
 
 **\*Note that this is only one way to write a test in OSATE. It is also possible
 to write tests using Xtend**
+
+## Section 7: Adding Help Text to OSATE (Optional)
+
+**Help Text** is a good way to show users how to use your plug-in and some of 
+its capabilities. To begin, you'll need to create a an anchor in the file
+**aadlhelp.xml** located in the **org.osate.help** project in Eclipse. Select
+what section of the **Table of Contents** you would like the help text to be
+stored in and add an anchor. Next, go to the plug-in project you created for the
+UI and create a table of contents for your help page. Create a new **"Help Table
+of Contents"**, name it **"toc_pluginName.xml"**, and change **"Context"** to your plug-in
+name. Now you can add any topics your help contents will go over. Then, create
+three folders: "html", "markdown", and "help". The "markdown" folder is only
+necessary if you plan to have html generated from markdown. In the "help"
+folder, create a new **"Context Help"** file and change the **ID** to
+**"help_dialog"**. Add a description to the ID, then add a label and link it
+to your html file. If you decide to use markdown and generate HTML, then you'll
+need a **"pom.xml"** file. Take a look at **org.osate.modelstats.ui** as an
+example for this file, and it is also a good reference for everything mentioned
+in this section. 
 
 ## Useful Resources
 

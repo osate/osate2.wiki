@@ -41,7 +41,9 @@ is covered in the next section). It also allows you to specify when the plug-in
 is enabled. The menu extension allows you to specify where the button is to be
 placed in OSATE. Lastly, add your plug-in as a **module** in the **"pom.xml"**
 file of the working set's **releng** project (i.e. `osate2-core.releng`).This
-adds the plug-in to the maven build.
+adds the plug-in to the maven build. You will also need to create a
+**"pom.xml"** if there is not one already. Take a look at other **"pom.xml"**
+files in the same working set as your plug-in for how to set it up.
 
 ## Section 3: Create Handler Class
 

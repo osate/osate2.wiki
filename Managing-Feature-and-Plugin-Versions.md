@@ -94,6 +94,10 @@ There is also a launch configuration _Update coverage report dependencies_ that 
 
 See [Use Reactor Mojo](https://www.mojohaus.org/versions-maven-plugin/use-reactor-mojo.html) for details.
 
+## All the sudden I get errors about plugins and features not included in any feature
+
+This happens if the entry `Bundle-SymbolicName` is deleted from the MANIFEST.MF of any of the OSATE plugins. Oomph version management breaks without this entry.
+
 # References
 
 1. [Eclipse Version Numbering](https://wiki.eclipse.org/Version_Numbering)

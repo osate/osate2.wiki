@@ -7,7 +7,7 @@
 5. [Troubleshooting](https://github.com/osate/osate2/wiki/Managing-Feature-and-Plugin-Versions#troubleshooting)
    - [Errors in Java code generated from Xtend after a clean build](https://github.com/osate/osate2/wiki/Managing-Feature-and-Plugin-Versions#errors-in-java-code-generated-from-xtend-after-a-clean-build)
    - [Building org.osate.build.coverage.report fails with tycho/maven](https://github.com/osate/osate2/wiki/Managing-Feature-and-Plugin-Versions#building-orgosatebuildcoveragereport-fails-with-tychomaven)
-   - [Errors about plugins/features not included in any feature[(https://github.com/osate/osate2/wiki/Managing-Feature-and-Plugin-Versions#errors-about-plugins-and-features-not-included-in-any-feature)
+   - [Errors about plugins/features not included in any feature](https://github.com/osate/osate2/wiki/Managing-Feature-and-Plugin-Versions#errors-about-plugins-and-features-not-included-in-any-feature)
 6. [References](https://github.com/osate/osate2/wiki/Managing-Feature-and-Plugin-Versions#references)
 
 ***

@@ -57,8 +57,10 @@ If you have write access to the OSATE repository create the branch there and not
 6. When you are done with development on the branch, create a pull request. In the PR do the following:
    1. In the description put the line "fixes #4711" (not "fixes issue #4711," etc, see https://help.github.com/en/github/managing-your-work-on-github/closing-issues-using-keywords for valid keywords). This will automatically close the issue when the PR is merged. It will also add a link to this PR to the fixed issue.
    2. You do **not** need to add a comment like "will be fixed by merging PR #xxx" to the issue.
-   3. Connect the PR to the (correct!) issue (zenhub functionality). This moves the issue and PR together on the zenhub kanban board to the Review/QA column. If you accidentally connect the wrong issue, e.g., #4712 instead of #4711, to your PR you can change it, but make sure you put issue #4712 back in the correct column, e.g., Backlog or Next.  
-7. If you know who should review your PR, request a review in the UI. Github then sends a notification to the reviewer.
+   3. Connect the PR to the (correct!) issue (zenhub functionality). This moves the issue and PR together on the zenhub kanban board to the Review/QA column. If you accidentally connect the wrong issue, e.g., #4712 instead of #4711, to your PR you can change it, but make sure you put issue #4712 back in the correct column, e.g., Backlog or Next.
+7. You can also create a PR it your work is still incomplete but you want to check if it builds without errors on Jenkins. Please mark such a PR as DRAFT until it is ready.
+8. If you know who should review your PR, request a review in the UI. Github then sends a notification to the reviewer.
+9. A reviewer may request changes. Re-request a review (icon next to the reviewer's name) when you have implemented the changes.
 
 If an issue requires another issue to be fixed first use a zenhub dependency to indicate this. Similarly, if your PR requires another PR to be merged add a dependency to your PR.
 

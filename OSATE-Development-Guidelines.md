@@ -65,3 +65,51 @@ If you have write access to the OSATE repository create the branch there and not
 If an issue requires another issue to be fixed first use a zenhub dependency to indicate this. Similarly, if your PR requires another PR to be merged add a dependency to your PR.
 
 After merging a PR, delete the PR branch. This can be done via github's UI.
+
+## Securing OSATE Development
+
+### Configuring git
+
+#### Signing Commits
+
+Signing your commits will make it impossible for someone who claims to be you to commit things to the repository in your name. Since many of our builds and deployments are automated, this could be a potentially serious security issue. If you already have a gpg key you use for email, you can reuse it here, or you can create a new key as part of this process.
+
+1.  To start with, you'll need a gpg key
+    1.  Check for one: [https://help.github.com/articles/checking-for-existing-gpg-keys/](https://help.github.com/articles/checking-for-existing-gpg-keys/)
+    2.  Make a new one if you haven't already: [https://help.github.com/articles/generating-a-new-gpg-key/](https://help.github.com/articles/generating-a-new-gpg-key/)
+2.  <span>Tell git about your gpg key: [https://help.github.com/articles/telling-git-about-your-gpg-key/](https://help.github.com/articles/telling-git-about-your-gpg-key/)  
+    </span>
+3.  <span>Make sure your key matches the email you use with git: [https://help.github.com/articles/associating-an-email-with-your-gpg-key/](https://help.github.com/articles/associating-an-email-with-your-gpg-key/)</span>
+4.  <span>Turn on commit signing for all commits: [https://help.github.com/articles/signing-commits-using-gpg/](https://help.github.com/articles/signing-commits-using-gpg/)</span>
+5.  <span>If you're tagging releases, those should also be signed: [https://help.github.com/articles/signing-tags-using-gpg/](https://help.github.com/articles/signing-tags-using-gpg/)  
+    </span>
+
+### Configuring github
+
+#### Verifying Signed Commits
+
+Telling github about your gpg key will enable automatic verification of your commits.
+
+1.  Add your gpg key to github: [https://help.github.com/articles/adding-a-new-gpg-key-to-your-github-account/](https://help.github.com/articles/adding-a-new-gpg-key-to-your-github-account/)
+
+### Using Two-Factor Authentication
+
+Two factor authentication will stop an adversary from wreaking all sorts of havoc if your password gets compromised.
+
+1.  Most people will want to use a TOTP mobile app: [https://help.github.com/articles/configuring-two-factor-authentication-via-a-totp-mobile-app/](https://help.github.com/articles/configuring-two-factor-authentication-via-a-totp-mobile-app/)
+
+#### Protecting Branches
+
+Protection will stop very destructive actions (ie, force pushes and deletes) from happening to the branch. It is also a prerequisite for a number of more fine-grained security measures.
+
+1.  Enabling branch protection is done through the github ui: [https://help.github.com/articles/configuring-protected-branches/](https://help.github.com/articles/configuring-protected-branches/)
+2.  Optional changes include requiring:
+    1.  Disabling pushes from particular people or teams: [https://help.github.com/articles/about-branch-restrictions/](https://help.github.com/articles/about-branch-restrictions/)
+    2.  Status checks: [https://help.github.com/articles/enabling-required-status-checks/](https://help.github.com/articles/enabling-required-status-checks/) including blocked merges when  
+
+        1.  They cause the build to fail
+        2.  They aren't based off of the most up-to-date version of the base branch
+        3.  (see [https://help.github.com/articles/about-required-status-checks/](https://help.github.com/articles/about-required-status-checks/) and [https://help.github.com/articles/types-of-required-status-checks/](https://help.github.com/articles/types-of-required-status-checks/))
+    3.  Code reviews (including by a code owner): [https://help.github.com/articles/enabling-required-reviews-for-pull-requests/](https://help.github.com/articles/enabling-required-reviews-for-pull-requests/)
+    4.  Blocking edits from the web ui
+    5.  Requiring signed commits [https://help.github.com/articles/enabling-required-commit-signing/](https://help.github.com/articles/enabling-required-commit-signing/)

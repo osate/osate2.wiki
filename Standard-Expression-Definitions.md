@@ -20,6 +20,7 @@ project is either closed or an AADL project.
 * **`org.osate.ui.definition.private.isAADLFolder`** — `true` if the currently selected item if a folder inside of an AADL project.
 * **`org.osate.ui.definition.private.isInstanceFile`** — `true` if the currently selected item is an instance model (`.aaxl`) file.
 * **`org.osate.ui.definition.private.isPackageFile `** — `true` if the currently selected item is an `.aadl` file that contains a `package` definition.
+* **`org.osate.ui.definition.private.isPropertySetFile `** — `true` if the currently selected item is an `.aadl` file that contains a `property set` definition.
 * **`org.osate.ui.definition.private.isInstantiatableEObjectURIWrapper`** — `true` if the currently selected item is an `EObjectURIWrapper` (in the 
 navigator view) that wraps a `ComponentImplementation` that is not a `SubprogramImplementation` or `SubprogramGroupImplementation`.  That is, the
 object represents a component implementation that may be instantiated.

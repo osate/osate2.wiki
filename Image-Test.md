@@ -1,0 +1,1 @@
+[[/images/test/96dpi.png|alt=testimage]]

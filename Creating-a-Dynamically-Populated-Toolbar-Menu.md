@@ -50,3 +50,9 @@ Create the toolbar and the menu command item via a `menuContribution` in the `or
 </plugin>
 ```
 
+Of note:
+* We create a new toolbar named `org.osate.ui.rerunAnalysisToolbar`.
+  - The toolbar is located (by default) after the toolbar `org.eclipse.ui.main.toolbar`.
+* Inside the `toolbar` we create a `command` named `org.osate.ui.rerunLastAnalysis`.
+  - The command `style` must be `pulldown`.
+

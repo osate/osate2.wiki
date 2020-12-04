@@ -56,3 +56,36 @@ Of note:
 * Inside the `toolbar` we create a `command` named `org.osate.ui.rerunLastAnalysis`.
   - The command `style` must be `pulldown`.
 
+## Populate the menu
+
+The menu is marked as having dynamic content by adding a `dynamic` member to the just-defined pulldown command:
+
+```
+<?xml version="1.0" encoding="UTF-8"?>
+<?eclipse version="3.0"?>
+<plugin>
+
+    <!-- ... -->
+
+    <extension
+          point="org.eclipse.ui.menus">
+
+       <!-- ... -->
+
+       <menuContribution
+             allPopups="false"
+             locationURI="menu:org.osate.ui.rerunLastAnalysis">
+          <dynamic
+                class="org.osate.ui.handlers.DynamicMenuTest"
+                id="org.osage.ui.rerunDynamic">
+          </dynamic>
+       </menuContribution>
+    </extension>
+</plugin>
+```
+
+Of note:
+* The `locationURI` of the menu contribution names the `command` declared above.
+* The `dynamic` element references a `class` that is used to provide the menu contents.  This class must extend `org.eclipse.jface.action.ContributionItem`.
+
+

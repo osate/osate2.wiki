@@ -1,6 +1,6 @@
 This note explains how to create a toolbar component that is a dynamically populated menu.  Specially, I am trying to duplicate the behavior of menus like the "Run" and "Debug" launch configuration menus.  Below I described how to produce the toolbar and menu displayed here (with the "gears" icon):
 
-`put image here`
+![Dynamic toolbar image](/images/dynamic-toolbar/toolbar.png)
 
 I found the following the resources that attempt to explain how to do this:
 * https://www.vogella.com/tutorials/EclipseCommands/article.html

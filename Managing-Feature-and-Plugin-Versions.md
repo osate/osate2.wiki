@@ -85,6 +85,8 @@ This should get rid of the bogus errors. In general we recommend to avoid clean 
 
 Dependencies in `org.osate.build.coverage.report` must be updated when the version of a plugin project changes. New projects must be added as dependencies in the pom file to include them in the coverage report.
 
+**Version numbers are updated automatically as part of the build in Jenkins.** However, these updates are not committed to git. 
+
 Versions for this plugin are managed using maven dependencies in the project's pom file. Updates can be done manually or with the following maven command which should be run in directory `<GIT_ROOT>/osate2`.
 
 ```

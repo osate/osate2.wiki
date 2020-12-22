@@ -4,8 +4,19 @@ This guide is intended for developers creating their first plug-in for OSATE. A
 basic understanding of Java is required and an understanding of the Eclipse
 framework is helpful.
 
-_Sections 3, 4 and 5 can be done in any order, but you may find it easier to do
+_Sections 3, 4, and 5 can be done in any order, but you may find it easier to do
 them in the order provided._
+
+- [Plug-in Development Guide](#plug-in-development-guide)
+  - [Section 0: Before You Start](#section-0-before-you-start)
+  - [Section 1: Create a new Plug-in Project](#section-1-create-a-new-plug-in-project)
+  - [Section 2: Pick Extension(s)](#section-2-pick-extensions)
+  - [Section 3: Create Handler Class](#section-3-create-handler-class)
+  - [Section 4: Create Separate Java Project for Logic Class(es)](#section-4-create-separate-java-project-for-logic-classes)
+  - [Section 5: Create UI Class Using JFace's Dialog Class](#section-5-create-ui-class-using-jfaces-dialog-class)
+  - [Section 6: Write a JUnit Test (optional)](#section-6-write-a-junit-test-optional)
+  - [Section 7: Adding Help Text to OSATE (Optional)](#section-7-adding-help-text-to-osate-optional)
+  - [Useful Resources](#useful-resources)
 
 ## Section 0: Before You Start
 

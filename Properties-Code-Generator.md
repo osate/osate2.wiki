@@ -1,5 +1,7 @@
 Plug-in developers can use the Properties Code Generator to generate Java types and retrieval methods for a property set. The generated Java classes can then be copied into an analysis plug-in and used during analysis to lookup property values.
 
+_Note that the generator is not part of the OSATE installation, it is available only when running OSATE from the development environment._
+
 ## Invoking the generator
 
 Within OSATE, right-click on a property set in the **AADL Navigator** and select **Generate Java Property Getters**. This will work for local property sets in the project as well as contributed property sets found under **Plug-in Contributions**. The generator will create a **src-gen** folder in the project which contains the property set and place all generated Java files in that folder.

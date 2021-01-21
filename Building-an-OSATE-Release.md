@@ -74,6 +74,7 @@ cd $GIT_ROOT/osate2
 mvn org.eclipse.tycho:tycho-versions-plugin:set-version -Dartifacts=osate2.main-pom -Dtycho.mode=maven -DnewVersion=$NEXT_VERSION -Dproperties=osate.version
 
 # CAUTION: Make sure that this didn't unintentionally increase a plugin or feature version. 
+# for now: manually revert the change to the help plugin version
 
 # commit new version
 cd $GIT_ROOT/osate2

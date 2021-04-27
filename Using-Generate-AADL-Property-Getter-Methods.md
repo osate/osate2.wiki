@@ -13,3 +13,50 @@ I have recently changed the flow analysis, bus load analysis, and several smalle
 
 Here I provide guidance on using the generated methods based on my experience. 
 
+## The `java.lang.Optional` Class
+
+The generated property lookup methods return `java.lang.Optional` objects, or in some cases the similar `OptionalLong` class.  For example, from `CommunicationProperties`:
+
+```
+	public static Optional<IntegerRangeWithUnits<TimeUnits>> getLatency(NamedElement lookupContext){ ... }
+```
+
+and
+
+```
+	public static OptionalLong getQueueSize(NamedElement lookupContext) { ... }
+```
+
+These classes encapsulate the problem of a value only sometimes being available.  This is appropriate for the property associations because the model element may not have an association for the given property.  You can test if a value is available using `isPresent()`, and get the value using `value()`, which throws an exception if no value is present.  These methods are rarely used directly, however.  Instead a combination of `map()` and `orElse()` is usually the best choice to use.
+
+** say more here about map and orElse **
+
+## Inapplicable Properties
+
+A major difference in using the new generated methods versus the old way of doing things is how the case of an inapplicable property is handled.  By this I mean the case where a property association is looked up on a model element to which the property does not apply based on the `applies to` clause of the property declaration.  The underlying property lookup API throws an exception in this case.  The methods in `GetProperties` are generally written to catch the exception and silenty return default values when the property does not apply.  The generated property allow the `PropertyDoesNotApplyToHolderException` exception to propagate to the caller in this case, in general this makes more sense because the right thing to do depends on the context, but it makes updating the code more difficult because I've found that a lot of the code that uses `GetProperties` assumes the methods will do something sane regardless of what kind of model element they are given.
+
+The upshot of this is that it before calling any of the generated property lookup methods the caller must make sure the model element is appropriate for the particular property.  Often times this is implicit based on the nature of the computation.  But in code that is meant to handle many different situations, it may be necessary to first explicitly test the "category" or "kind" of the model element.  I've found that it is easiest to use `EnumSet` for this.  For example, to guard a lookup of the `Timing_Properties::Period` property, I first create a set
+
+```
+	private final static Set<ComponentCategory> hasPeriod = EnumSet.of(ComponentCategory.THREAD,
+			ComponentCategory.THREAD_GROUP, ComponentCategory.PROCESS, ComponentCategory.SYSTEM,
+			ComponentCategory.DEVICE, ComponentCategory.VIRTUAL_PROCESSOR, ComponentCategory.VIRTUAL_BUS,
+			ComponentCategory.BUS, ComponentCategory.ABSTRACT);
+```
+
+The code performing the property lookup on a `ComponentInstance` or `ComponentClassifier` `ne` would be guarded by
+
+```
+	final ComponentCategory cc = ne instanceof ComponentInstance
+			? ((ComponentInstance) ne).getCategory() : ((ComponentClassifier) ne).getCategory();
+	if (hasPeriod.contains(cc)) {
+		// continued to lookup property on ne
+	}
+```
+
+This trick can also be used for instances of `FeatureInstance`, which have a `getCategory()` method that returns an element of the `FeatureCategory` enumeration.  
+
+The elements of the set are informed by the `applies to` clause of the property definition.  One thing to be careful of, is that _any_ property that applies to a component can apply to an `abstract` component.  This is not the case, however, for `abstract` features.  A property only applies to an `abstract` feature if it is explicitly declared to.  (This is an inconsistency in the AADL standard.). 
+
+## Scaling 
+

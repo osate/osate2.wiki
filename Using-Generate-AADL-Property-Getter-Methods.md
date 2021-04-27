@@ -138,5 +138,52 @@ This trick can also be used for instances of `FeatureInstance`, which have a `ge
 
 The elements of the set are informed by the `applies to` clause of the property definition.  One thing to be careful of, is that _any_ property that applies to a component can apply to an `abstract` component.  This is not the case, however, for `abstract` features.  A property only applies to an `abstract` feature if it is explicitly declared to.  (This is an inconsistency in the AADL standard.). 
 
-## Problems
+## Replacing Helper Methods
+
+Most of the existing uses of properties are handled by methods in `GetProperties`.  These can usually be replaced by straightforward calls sequences of the form 
+
+```
+	double period = PropertyUtils.getScaled(
+		TimingProperties::getPeriod, threadinstance, TimeUnits.SEC).orElse(0.0);
+```
+
+In some more complicated cases, it makes more sense to add a helper method to the class needing the operation.  For example, in class `NewBusLoadAnalysis` I added the method 
+
+```
+	private static double getConnectionActualKBytesps(final ConnectionInstanceEnd cie,
+			final double dataOverheadKBytes) {
+		double actualDataRate = 0;
+		if (cie instanceof FeatureInstance) {
+			final FeatureInstance fi = (FeatureInstance) cie;
+			final double datasize = dataOverheadKBytes
+					+ PropertyUtils.getScaled(MemoryProperties::getDataSize, fi, SizeUnits.KBYTE).orElseGet(
+							() -> PropertyUtils.getScaled(MemoryProperties::getSourceDataSize, fi, SizeUnits.KBYTE)
+									.orElse(0.0));
+			final double srcRate = getOutgoingMessageRatePerSecond(fi);
+			actualDataRate = datasize * srcRate;
+		}
+		return actualDataRate;
+	}
+```
+
+A few helper methods are generic enough and useful enough that I have added them the class `org.osate.aadl2.contrib.util.AadlContribUtils`.
+
+## Unhandled cases
+
+There are a few places in the flow analysis where the analysis explicitly tests whether a property value is set using `GetProperties.isAssignedPropertyValue()`.  This method is implemented as 
+
+```
+	public static boolean isAssignedPropertyValue(NamedElement element, Property pn) {
+		try {
+			final PropertyAcc propertyAccumulator = element.getPropertyValue(pn);
+			PropertyAssociation firstAssociation = propertyAccumulator.first();
+			return firstAssociation != null;
+		} catch (org.osate.aadl2.properties.PropertyDoesNotApplyToHolderException exception) {
+			return false;
+		}
+
+	}
+```
+
+In these cases the analysis trying to bypass the default property value that AADL semantics say should be used when the property value is not explicitly set.  It's not currently clear to me why this is being done.  There is no good way to emulate this behavior using the generated property getter methods.  (Nor should we try to.)
 

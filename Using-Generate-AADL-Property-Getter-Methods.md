@@ -27,9 +27,27 @@ and
 	public static OptionalLong getQueueSize(NamedElement lookupContext) { ... }
 ```
 
-These classes encapsulate the problem of a value only sometimes being available.  This is appropriate for the property associations because the model element may not have an association for the given property.  You can test if a value is available using `isPresent()`, and get the value using `value()`, which throws an exception if no value is present.  These methods are rarely used directly, however.  Instead a combination of `map()` and `orElse()` is usually the best choice to use.
+These classes encapsulate the problem of a value only sometimes being available.  This is appropriate for the property associations because the model element may not have an association for the given property.  You can test if a value is available using `isPresent()`, and get the value using `value()`, which throws an exception if no value is present.  These methods are rarely used directly, however.  Instead the method `map()` or `orElse()` is usually the best choice to use; sometimes a combination of the two.  The `map()` method has the following signature:
 
-** say more here about map and orElse **
+```
+	<U> Optional<U> map(Function<? super T, ? extends U> mapper)
+```
+
+If the `Optional` has a value, the value is passed to the given `mapper` function and the method's return value is returned wrapped as an `Optional` value.  If the `Optional` doesn't have a value, `map()` returns an empty `Optional`.
+
+The `T orElse(T other)` method returns the value if the optional has one, otherwise it returns the given value `other`.  A variant `T orElseGet(Supplier<? extends T> other)` that takes a "thunk" can be used if the alternative a complicated expression that shouldn't be executed unless the optional is actually empty.
+
+I've found that `orElse` is the perfect way to deal with providing default values for property lookups.  For example, here we lookup up the `Communication_Properties::Queue_Size` property, and return `0` if the property association is missing:
+
+```
+	final long queueSize = CommunicationProperties.getQueueSize(ne).orElse(0L);
+```
+
+While unnecessary for this case, here we show the same thing using `orElseGet()`:
+
+```
+	final long queueSize = CommunicationProperties.getQueueSize(ne).orElseGet(() -> 0L);
+```
 
 ## Inapplicable Properties
 

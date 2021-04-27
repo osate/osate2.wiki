@@ -47,7 +47,6 @@ While unnecessary for this case, here we show the same thing using `orElseGet()`
 
 ```
 	final long queueSize = CommunicationProperties.getQueueSize(ne).orElseGet(() -> 0L);
-
 ```
 
 ## Scaling 
@@ -85,7 +84,32 @@ A similar method `PropertyUtils.getScaledRange()` works with property getter met
 		NamedElement ne, U unit)
 ```
 
+In this case an `Optional<RealRange>` is returned instead of an `Optional<Double>`.  All the components of the range are scaled to the given unit.
 
+### `PropertyUtils`
+
+The class `org.osate.pluginsupport.properties.PropertyUtils` contains a few other methods that are occasionally useful.
+
+### Changes to `org.osate.pluginsupport.properties`
+
+To make the above scaling methods as useful as possible, I had to tinker with the class hierarchy of the classes in 
+`org.osate.pluginsupport.properties`.  As originally conceived, there as no type commonality that could be exploited among the different classes that support units.  I added a `Scalable` interface as supertype to `IntegerWithUnits` and `RealWithUnits`, and a `RangeWithUnits` as supertype to both `IntegerRangeWithUnits` and `RealRangeWithUnits`:
+
+```
+public interface Scalable<U extends Enum<U> & GeneratedUnits<U>> {
+	public double getValue(U targetUnit);
+}
+
+public interface RangeWithUnits<U extends Enum<U> & GeneratedUnits<U>, T extends Scalable<U>> {
+	public T getMinimum();
+
+	public T getMaximum();
+
+	public Optional<T> getDelta();
+}
+```
+
+(To be clear, I didn't need to add the `getValue()` method, or the `getMinimum()`, `getMaximum()`, and `getDelta()` methods.  I only needed to explicitly capture the commonality in the new superinterfaces.)
 
 ## Inapplicable Properties
 
@@ -114,4 +138,5 @@ This trick can also be used for instances of `FeatureInstance`, which have a `ge
 
 The elements of the set are informed by the `applies to` clause of the property definition.  One thing to be careful of, is that _any_ property that applies to a component can apply to an `abstract` component.  This is not the case, however, for `abstract` features.  A property only applies to an `abstract` feature if it is explicitly declared to.  (This is an inconsistency in the AADL standard.). 
 
+## Problems
 

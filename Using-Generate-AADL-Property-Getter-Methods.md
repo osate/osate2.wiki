@@ -56,8 +56,8 @@ The most common operation performed on a property value is scale it.  That is, m
 
 ```
 	<U extends Enum<U> & GeneratedUnits<U>> Optional<Double> getScaled(
-		final Function<NamedElement, Optional<? extends Scalable<U>>> getProperty,
-		final NamedElement ne, final U unit)
+		Function<NamedElement, Optional<? extends Scalable<U>>> getProperty,
+		NamedElement ne, U unit)
 ```
 
 The types are little strange because it is very generic:
@@ -66,6 +66,24 @@ The types are little strange because it is very generic:
 * `ne` is the `NamedElement` to get the property association from.
 * `unit` is the enumeration element that describes the unit to scale the value to.
 The return value is an `Optional<Double>` of the scaled value.  If the property value exists, it is returned scaled; if not, `Optional.empty()` is returned.
+
+This seems complicated, but as you can see from the example below, the usage is very straightforward.  Here we get the value of `Timing_Properties::Period` and scale the result to in terms of seconds.
+
+```
+	double period = PropertyUtils.getScaled(
+		TimingProperties::getPeriod, threadinstance, TimeUnits.SEC).orElse(0.0);
+```
+
+As the returned object is an `Optional`, a typical usage is chained to the `orElse()` method to provide a default value.
+(It is coincidental, but highly serendipitous, that both the AADL and Java syntax use the `::` operator in this case.)
+
+A similar method `PropertyUtils.getScaledRange()` works with property getter methods that return optional `IntegerRangeWithUnits` or `RealRangeWithUnits` values:
+
+```
+	public static <U extends Enum<U> & GeneratedUnits<U>> Optional<RealRange> getScaledRange(
+		Function<NamedElement, Optional<? extends RangeWithUnits<U, ? extends Scalable<U>>>> getProperty,
+		NamedElement ne, U unit)
+```
 
 
 

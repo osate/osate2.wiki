@@ -47,7 +47,27 @@ While unnecessary for this case, here we show the same thing using `orElseGet()`
 
 ```
 	final long queueSize = CommunicationProperties.getQueueSize(ne).orElseGet(() -> 0L);
+
 ```
+
+## Scaling 
+
+The most common operation performed on a property value is scale it.  That is, most of the numeric property types have a unit, so the consumers of the property value always scale all the values to a common unit.  This is a common enough operation that I created a utility method `getScaled` that both gets the property value and scales it.  This method, and a few others, are in the class `org.osate.pluginsupport.properties.PropertyUtils`.  The signature of the method is
+
+```
+	<U extends Enum<U> & GeneratedUnits<U>> Optional<Double> getScaled(
+		final Function<NamedElement, Optional<? extends Scalable<U>>> getProperty,
+		final NamedElement ne, final U unit)
+```
+
+The types are little strange because it is very generic:
+* `<U>` is an enumeration type that describes an AADL units type from the generated classes.
+* `getProperty` is a method handle for a method that takes a `NamedElement` and returns an `Optional` value that uses the given units.  Basically you pass a method handle of a generated property getter here.
+* `ne` is the `NamedElement` to get the property association from.
+* `unit` is the enumeration element that describes the unit to scale the value to.
+The return value is an `Optional<Double>` of the scaled value.  If the property value exists, it is returned scaled; if not, `Optional.empty()` is returned.
+
+
 
 ## Inapplicable Properties
 
@@ -76,5 +96,4 @@ This trick can also be used for instances of `FeatureInstance`, which have a `ge
 
 The elements of the set are informed by the `applies to` clause of the property definition.  One thing to be careful of, is that _any_ property that applies to a component can apply to an `abstract` component.  This is not the case, however, for `abstract` features.  A property only applies to an `abstract` feature if it is explicitly declared to.  (This is an inconsistency in the AADL standard.). 
 
-## Scaling 
 

@@ -22,6 +22,8 @@ git checkout -b $NEW_VERSION_NO
 
 # update OSATE version
 mvn org.eclipse.tycho:tycho-versions-plugin:set-version -Dtycho.mode=maven -DnewVersion=$NEW_VERSION -Dproperties=osate.version
+cd core/org.osate.build.main/
+mvn org.eclipse.tycho:tycho-versions-plugin:set-version -Dtycho.mode=maven -DnewVersion=$NEW_VERSION -Dproperties=osate.version
 
 # commit new version
 cd $GIT_ROOT/osate2

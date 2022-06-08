@@ -4,9 +4,9 @@ Update additional repositories to correct versions!
 
 ocarina parent pom needs to be updated manually
 ```bash
-NEW_VERSION_NO=2.10.1
+NEW_VERSION_NO=2.11.0
 NEW_VERSION=$NEW_VERSION_NO.vfinal
-NEXT_VERSION=2.11.0-SNAPSHOT
+NEXT_VERSION=2.12.0-SNAPSHOT
 
 GIT_ROOT=$HOME/git/osate_$NEW_VERSION_NO-build
 

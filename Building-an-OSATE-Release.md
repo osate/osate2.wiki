@@ -2,7 +2,11 @@
 
 Update additional repositories to correct versions!
 
+
 ocarina parent pom needs to be updated manually
+
+Update maven dependencies before building the release!
+
 ```bash
 NEW_VERSION_NO=2.11.0
 NEW_VERSION=$NEW_VERSION_NO.vfinal

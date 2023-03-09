@@ -1,3 +1,5 @@
+# This is outdated! We no longer use Zenhub. 
+
 ## Managing issues
 
 We use [ZenHub](http://zenhub.io) to manage our issues. Use is free for open source projects. Among other things, Zenhub provides a Kanban board that we use as follows:

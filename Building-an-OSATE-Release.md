@@ -81,6 +81,13 @@ mvn org.eclipse.tycho:tycho-versions-plugin:set-version -Dartifacts=osate2.main-
 # CAUTION: Make sure that this didn't unintentionally increase a plugin or feature version. 
 # for now: manually revert the change to the help plugin version
 
+#################
+# MANUAL STEP !!!
+#
+# set version in help and product plugin to 2.x.90-SNAPSHOT
+# pom, manifest, product files
+#################
+
 # commit new version
 cd $GIT_ROOT/osate2
 git add .

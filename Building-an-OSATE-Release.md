@@ -8,9 +8,9 @@ ocarina parent pom needs to be updated manually
 Update maven dependencies before building the release!
 
 ```bash
-NEW_VERSION_NO=2.13.0
+NEW_VERSION_NO=2.14.0
 NEW_VERSION=$NEW_VERSION_NO.vfinal
-NEXT_VERSION=2.14.0-SNAPSHOT
+NEXT_VERSION=2.15.0-SNAPSHOT
 
 GIT_ROOT=$HOME/git/osate_$NEW_VERSION_NO-build
 

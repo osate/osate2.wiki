@@ -40,7 +40,7 @@ git add .
 git commit -m"Set OSATE version to $NEW_VERSION"
 
 # new stable update site URL
-cd $GIT_ROOT/osate2/core/org.osate.build.product
+cd $GIT_ROOT/osate2/releng/org.osate.build.product
 sed -i "s/osate\/testing\/updates/osate\/stable\/${NEW_VERSION_NO}\/updates/" osate.product
 
 # and commit the change
@@ -55,7 +55,7 @@ mvn clean verify -Pfull -U -Dtycho.localArtifacts=ignore -Djgit.dirtyWorkingTree
     -Dsign=true -Djarsigner.keystore=file:///home/lw/.pki/codesign.pkcs12 \
     -Djarsigner.storepass=wis18{n824hiOUTfUHUZUWe0HAyDPG3P6ZoL4/FqdUvgnk+j8=} \
     -Djarsigner.keypass=sus{lZIkq0wYx48HZrHdsUI4mc7z9RB9NdoafG8UgdFAgU8=} \
-    -Djarsigner.tsa=http://sha256timestamp.ws.symantec.com/sha256/timestamp
+    -Djarsigner.tsa=http://timestamp.digicert.com
 
 ========== BUILD DONE ===
 

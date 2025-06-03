@@ -25,7 +25,7 @@ cd $GIT_ROOT/osate2
 git checkout -b $NEW_VERSION_NO
 
 # update OSATE version
-mvn org.eclipse.tycho:tycho-versions-plugin:set-version -Dartifacts=osate2.main-pom -Dtycho.mode=maven -DnewVersion=$NEW_VERSION -Dproperties=osate.version
+mvn org.eclipse.tycho:tycho-versions-plugin:3.0.5:set-version -Dartifacts=osate2.main-pom -Dtycho.mode=maven -DnewVersion=$NEW_VERSION -Dproperties=osate.version
 
 #################
 # MANUAL STEP !!!
@@ -33,6 +33,9 @@ mvn org.eclipse.tycho:tycho-versions-plugin:set-version -Dartifacts=osate2.main-
 # set version in help and product plugin to $NEW_VERSION
 # pom, manifest, product files
 #################
+mvn org.eclipse.tycho:tycho-versions-plugin:3.0.5:set-version -Dartifacts=org.osate.help -Dtycho.mode=maven -DnewVersion=$NEW_VERSION -Dproperties=osate.version
+mvn org.eclipse.tycho:tycho-versions-plugin:3.0.5:set-version -Dartifacts=org.osate.branding.osate2 -Dtycho.mode=maven -DnewVersion=$NEW_VERSION -Dproperties=osate.version
+
 
 # commit new version
 cd $GIT_ROOT/osate2

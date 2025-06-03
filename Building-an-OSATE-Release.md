@@ -24,11 +24,11 @@ git clone git@github.com:osate/osate2
 cd $GIT_ROOT/osate2
 git checkout -b $NEW_VERSION_NO
 
-# update OSATE version
+# update OSATE version (use tycho version from main pom)
 mvn org.eclipse.tycho:tycho-versions-plugin:3.0.5:set-version -Dartifacts=osate2.main-pom -Dtycho.mode=maven -DnewVersion=$NEW_VERSION -Dproperties=osate.version
 
 #################
-# MANUAL STEP !!!
+#
 #
 # set version in help and product plugin to $NEW_VERSION
 # pom, manifest, product files

@@ -2,20 +2,25 @@
 
 Update additional repositories to correct versions!
 
+repository project: category.xml
 
 ocarina parent pom needs to be updated manually
 
 Update maven dependencies before building the release!
 
 ```bash
-NEW_VERSION_NO=2.16.0
+NEW_VERSION_NO=2.17.0
 NEW_VERSION=$NEW_VERSION_NO.vfinal
-NEXT_VERSION=2.17.0-SNAPSHOT
+NEXT_VERSION=2.18.0-SNAPSHOT
 
 GIT_ROOT=$HOME/git/osate_$NEW_VERSION_NO-build
 
 mkdir -p $GIT_ROOT
 cd $GIT_ROOT
+
+# set up correct maven version
+mvn wrapper:wrapper -Dmaven=3.9.9
+alias mvn='./mvnw'
 
 # clone repo
 git clone git@github.com:osate/osate2
@@ -25,16 +30,14 @@ cd $GIT_ROOT/osate2
 git checkout -b $NEW_VERSION_NO
 
 # update OSATE version (use tycho version from main pom)
-mvn org.eclipse.tycho:tycho-versions-plugin:3.0.5:set-version -Dartifacts=osate2.main-pom -Dtycho.mode=maven -DnewVersion=$NEW_VERSION -Dproperties=osate.version
+mvn org.eclipse.tycho:tycho-versions-plugin:4.0.13:set-version -Dartifacts=osate2.main-pom -DnewVersion=$NEW_VERSION -Dproperties=osate.version
 
 #################
-#
-#
 # set version in help and product plugin to $NEW_VERSION
 # pom, manifest, product files
 #################
-mvn org.eclipse.tycho:tycho-versions-plugin:3.0.5:set-version -Dartifacts=org.osate.help -Dtycho.mode=maven -DnewVersion=$NEW_VERSION -Dproperties=osate.version
-mvn org.eclipse.tycho:tycho-versions-plugin:3.0.5:set-version -Dartifacts=org.osate.branding.osate2 -Dtycho.mode=maven -DnewVersion=$NEW_VERSION -Dproperties=osate.version
+mvn org.eclipse.tycho:tycho-versions-plugin:4.0.13:set-version -Dartifacts=org.osate.help -DnewVersion=$NEW_VERSION -Dproperties=osate.version
+mvn org.eclipse.tycho:tycho-versions-plugin:4.0.13:set-version -Dartifacts=org.osate.branding.osate2 -DnewVersion=$NEW_VERSION -Dproperties=osate.version
 
 
 # commit new version
@@ -60,7 +63,7 @@ mvn clean verify -Pfull -U -Dtycho.localArtifacts=ignore -Djgit.dirtyWorkingTree
     -Djarsigner.keypass=sus{lZIkq0wYx48HZrHdsUI4mc7z9RB9NdoafG8UgdFAgU8=} \
     -Djarsigner.tsa=http://timestamp.digicert.com
 
-========== BUILD DONE ===
+========== BUILD DONE ===m
 
 # copy build result to osate-build.sei.cmu.edu
 
@@ -86,7 +89,7 @@ git checkout master && git pull
 # update product version
 # in parent poms and product files
 cd $GIT_ROOT/osate2
-mvn org.eclipse.tycho:tycho-versions-plugin:set-version -Dartifacts=osate2.main-pom -Dtycho.mode=maven -DnewVersion=$NEXT_VERSION -Dproperties=osate.version
+mvn org.eclipse.tycho:tycho-versions-plugin:set-version -Dartifacts=osate2.main-pom -DnewVersion=$NEXT_VERSION -Dproperties=osate.version
 
 # CAUTION: Make sure that this didn't unintentionally increase a plugin or feature version. 
 # for now: manually revert the change to the help plugin version

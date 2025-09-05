@@ -4,7 +4,18 @@ Update additional repositories to correct versions!
 
 repository project: category.xml
 
-ocarina parent pom needs to be updated manually
+may need to patch .m2/repository/org/apache/maven/plugins/maven-jarsigner-plugin/3.1.0/maven-jarsigner-plugin-3.1.0.pom
+```
+    <dependency>
+      <groupId>org.sonatype.plexus</groupId>
+      <artifactId>plexus-sec-dispatcher</artifactId>
+      <version>1.4</version>
+    </dependency>
++    <dependency>
++      <groupId>org.codehaus.plexus</groupId>
++      <artifactId>plexus-xml</artifactId>
++    </dependency>
+```
 
 Update maven dependencies before building the release!
 

@@ -20,9 +20,9 @@ may need to patch .m2/repository/org/apache/maven/plugins/maven-jarsigner-plugin
 Update maven dependencies before building the release!
 
 ```bash
-NEW_VERSION_NO=2.17.0
+NEW_VERSION_NO=2.18.0
 NEW_VERSION=$NEW_VERSION_NO.vfinal
-NEXT_VERSION=2.18.0-SNAPSHOT
+NEXT_VERSION=2.19.0-SNAPSHOT
 
 GIT_ROOT=$HOME/git/osate_$NEW_VERSION_NO-build
 

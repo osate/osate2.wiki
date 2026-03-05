@@ -31,7 +31,7 @@ cd $GIT_ROOT
 
 # set up correct maven version
 mvn wrapper:wrapper -Dmaven=3.9.9
-alias mvn='./mvnw'
+alias mvn=$GIT_ROOT/mvnw
 
 # clone repo
 git clone git@github.com:osate/osate2

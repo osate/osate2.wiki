@@ -47,8 +47,8 @@ mvn org.eclipse.tycho:tycho-versions-plugin:4.0.13:set-version -Dartifacts=osate
 # set version in help and product plugin to $NEW_VERSION
 # pom, manifest, product files
 #################
-mvn org.eclipse.tycho:tycho-versions-plugin:4.0.13:set-version -Dartifacts=org.osate.help -DnewVersion=$NEW_VERSION -Dproperties=osate.version
-mvn org.eclipse.tycho:tycho-versions-plugin:4.0.13:set-version -Dartifacts=org.osate.branding.osate2 -DnewVersion=$NEW_VERSION -Dproperties=osate.version
+mvn org.eclipse.tycho:tycho-versions-plugin:5.0.4:set-version -Dartifacts=org.osate.help -DnewVersion=$NEW_VERSION -Dproperties=osate.version
+mvn org.eclipse.tycho:tycho-versions-plugin:5.0.4:set-version -Dartifacts=org.osate.branding.osate2 -DnewVersion=$NEW_VERSION -Dproperties=osate.version
 
 
 # commit new version

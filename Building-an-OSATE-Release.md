@@ -4,25 +4,13 @@ Update additional repositories to correct versions!
 
 repository project: category.xml
 
-may need to patch .m2/repository/org/apache/maven/plugins/maven-jarsigner-plugin/3.1.0/maven-jarsigner-plugin-3.1.0.pom
-```
-    <dependency>
-      <groupId>org.sonatype.plexus</groupId>
-      <artifactId>plexus-sec-dispatcher</artifactId>
-      <version>1.4</version>
-    </dependency>
-+    <dependency>
-+      <groupId>org.codehaus.plexus</groupId>
-+      <artifactId>plexus-xml</artifactId>
-+    </dependency>
-```
 
 Update maven dependencies before building the release!
 
 ```bash
-NEW_VERSION_NO=2.21.0
+NEW_VERSION_NO=2.22.0
 NEW_VERSION=$NEW_VERSION_NO.vfinal
-NEXT_VERSION=2.22.0-SNAPSHOT
+NEXT_VERSION=2.23.0-SNAPSHOT
 
 GIT_ROOT=$HOME/git/osate_$NEW_VERSION_NO-build
 

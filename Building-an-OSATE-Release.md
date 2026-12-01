@@ -90,11 +90,11 @@ mvn org.eclipse.tycho:tycho-versions-plugin:set-version -Dartifacts=osate2.main-
 # for now: manually revert the change to the help plugin version
 
 #################
-# MANUAL STEP !!!
-#
 # set version in help and product plugin to 2.x.90-SNAPSHOT
 # pom, manifest, product files
 #################
+mvn org.eclipse.tycho:tycho-versions-plugin:5.0.4:set-version -Dartifacts=org.osate.help -DnewVersion=${NEW_VERSION_NO%.0}.90 -Dproperties=osate.version
+mvn org.eclipse.tycho:tycho-versions-plugin:5.0.4:set-version -Dartifacts=org.osate.branding.osate2 -DnewVersion=${NEW_VERSION_NO%.0}.90 -Dproperties=osate.version
 
 # commit new version
 cd $GIT_ROOT/osate2
